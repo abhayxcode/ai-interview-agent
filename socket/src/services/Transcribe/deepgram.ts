@@ -27,7 +27,7 @@ const maxDelay = 300000; // 5 mins - max delay for backoff
 const maxRetries = 6; // Retries for backoff
 
 // FInd Available api key
-function findAvailableApiKey() {
+export function findAvailableApiKey() {
   for (let i = 0; i < deepgramApiKeys.length; i++) {
     if (activeCallsPerKey[i] < maxCallsPerKey) {
       return { key: deepgramApiKeys[i], index: i };
@@ -37,7 +37,7 @@ function findAvailableApiKey() {
 }
 
 // Initialize deepgram Client
-async function createDeepgramClient(retryCount = 0) {
+export async function createDeepgramClient(retryCount = 0) {
   const backoffDelay = Math.min(baseDelay * 2 ** retryCount, maxDelay);
   try {
     const { key, index } = findAvailableApiKey();
@@ -66,7 +66,7 @@ async function createDeepgramClient(retryCount = 0) {
  * @param {Websocket Connection} ws - Client for which deepgram connection needs to be created.
  */
 
-async function createDeepgramConnection() {
+export async function createDeepgramConnection() {
   try {
     const { deepgram, index } = await createDeepgramClient();
     const deepgramConnection = deepgram.listen.live({
@@ -93,7 +93,7 @@ async function createDeepgramConnection() {
  * @param {Deepgram Connection} deepgramConnection - Deepgram connection which resolves the incoming messages.
  */
 
-function deepgramEvents(ws, deepgramConnection, index) {
+export function deepgramEvents(ws, deepgramConnection, index) {
   ws.utteranceEndText = "";
   ws.finalResult = "";
   ws.speechFinal = false;
@@ -162,7 +162,7 @@ function deepgramEvents(ws, deepgramConnection, index) {
  * @param {String} transcription - The transcript message received from Deepgram.
  */
 
-function processDeepgramTranscription(ws, sectionName, transcription) {
+export function processDeepgramTranscription(ws, sectionName, transcription) {
   try {
     ws.sessionData.isInterupptionDetected = true;
     clearWsClient(ws); // Send a clear event to twilio for the ws clients
@@ -182,7 +182,7 @@ function processDeepgramTranscription(ws, sectionName, transcription) {
 }
 
 // Close all connections and cleanup variables
-function clearDeepgramConnection(ws, deepgramConnection, index) {
+export function clearDeepgramConnection(ws, deepgramConnection, index) {
   activeCallsPerKey[index]--;
 
   if (deepgramConnection) {
@@ -195,8 +195,3 @@ function clearDeepgramConnection(ws, deepgramConnection, index) {
   ws.speechFinal = null;
   ws.text = null;
 }
-
-module.exports = {
-  createDeepgramConnection,
-  deepgramEvents,
-};

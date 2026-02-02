@@ -16,7 +16,7 @@ async function sleep(ms) {
  * @param {Websocket Connection} ws - Client for which the media event needs to be sent.
  * @param {Audio Buffer} data - Audio Buffer data that needs to be sent to the client.
  */
-function sendTextClient(ws, text) {
+export function sendTextClient(ws, text) {
   const twilioOutputEvent = {
     event: "text",
     media: {
@@ -31,7 +31,7 @@ function sendTextClient(ws, text) {
  * @param {Websocket Connection} ws - Client for which the media event needs to be sent.
  * @param {Audio Buffer} data - Audio Buffer data that needs to be sent to the client.
  */
-function sendUserTranscription(ws, text) {
+export function sendUserTranscription(ws, text) {
   const twilioOutputEvent = {
     event: "user",
     media: {
@@ -46,7 +46,7 @@ function sendUserTranscription(ws, text) {
  * @param {Websocket Connection} ws - Client for which the media event needs to be sent.
  * @param {Audio Buffer} data - Audio Buffer data that needs to be sent to the client.
  */
-function clearWsClient(ws) {
+export function clearWsClient(ws) {
   const twilioOutputEvent = {
     event: "clear",
     // streamSid: ws.sessionData.streamSID,
@@ -58,7 +58,7 @@ function clearWsClient(ws) {
  * @param {Websocket Connection} ws - Client for which the media event needs to be sent.
  * @param {Audio Buffer} data - Audio Buffer data that needs to be sent to the client.
  */
-function sendMediaEvent(ws, data) {
+export function sendMediaEvent(ws, data) {
   const plivoOutputEvent = {
     event: "playAudio",
     media: {
@@ -78,7 +78,7 @@ function sendMediaEvent(ws, data) {
  */
 
 // Process Response
-async function processResponse(ws, content, sectionName) {
+export async function processResponse(ws, content, sectionName) {
   try {
     ws.sessionData.messageContent.push({
       role: "assistant",
@@ -154,7 +154,7 @@ async function processResponse(ws, content, sectionName) {
  */
 
 // Sending Open AI response to Polly
-async function openAIToPolly(message, ws) {
+export async function openAIToPolly(message, ws) {
   try {
     const index = message.indexOf("[Cut the call]");
     if (index !== -1) {
@@ -189,7 +189,7 @@ async function openAIToPolly(message, ws) {
 }
 
 // Get Call Outcome
-async function getCallOutcome(conversationDetail, callOutcomePrompt) {
+export async function getCallOutcome(conversationDetail, callOutcomePrompt) {
   const messageContent = [
     { role: "user", content: conversationDetail },
     { role: "system", content: callOutcomePrompt },
@@ -207,7 +207,7 @@ async function getCallOutcome(conversationDetail, callOutcomePrompt) {
 }
 
 // Process Call Outcome and update to dynamo
-async function processInterviewOutcome(data) {
+export async function processInterviewOutcome(data) {
   try {
     let j;
     let conversationTranscript = "";
@@ -250,15 +250,3 @@ async function processInterviewOutcome(data) {
     );
   }
 }
-
-module.exports = {
-  sleep,
-  clearWsClient,
-  sendTextClient,
-  sendUserTranscription,
-  sendMediaEvent,
-  processResponse,
-  openAIToPolly,
-  getCallOutcome,
-  processInterviewOutcome,
-};

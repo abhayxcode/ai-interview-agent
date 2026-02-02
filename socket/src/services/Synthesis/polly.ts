@@ -18,11 +18,11 @@ const polly = new AWS.Polly({
  * @param {string} text - The message content for which speech needs to be generated.
  */
 
-async function getPollyStreams(text) {
+export async function getPollyStreams(text) {
   const params = {
     Engine: pollyEngine,
     // OutputFormat: pollyOutputFormat, // Audio format (e.g., mp3, ogg_vorbis, pcm)
-    OutputFormat: 'mp3', // Audio format (e.g., mp3, ogg_vorbis, pcm)
+    OutputFormat: "mp3", // Audio format (e.g., mp3, ogg_vorbis, pcm)
     Text: text, // Text to synthesize
     VoiceId: pollyVoiceId, // Polly voice (e.g., Joanna, Matthew)
     // SampleRate: pollySampleRate, // Sample rate in Hz (optional)
@@ -38,5 +38,3 @@ async function getPollyStreams(text) {
     throw new Error("AWS Polly Error");
   }
 }
-
-module.exports = { getPollyStreams };

@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "build": "npx tsc -b",
+    "start": "node dist/server.js"
   },
   "keywords": [],
   "author": "",
@@ -21,5 +23,9 @@
     "openai": "^4.61.0",
     "uuid": "^11.0.3",
     "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/ws": "^8.18.1"
   }
 }

@@ -1,12 +1,12 @@
-const express = require("express");
-const http = require("http");
-const WebSocket = require("ws");
-const { initializeWebSocket } = require("./src/WebSocket");
+import express from "express";
+import http from "http";
+import WebSocket from "ws";
+import { initializeWebSocket } from "./webSocket";
 // const router = require("./src/routes/Routes");
-const rateLimit = require("express-rate-limit");
-const { errorHandler } = require("./src/middlewares/errorHandler");
-
-require("dotenv").config();
+import rateLimit from "express-rate-limit";
+import { errorHandler } from "./middlewares/errorHandler";
+import dotenv from "dotenv";
+dotenv.config();
 
 const app = express();
 const server = http.createServer(app);
@@ -30,7 +30,7 @@ initializeWebSocket(wss);
 
 // App router
 // app.use("/", router);
-app.use(errorHandler)
+app.use(errorHandler);
 
 server.listen(port, () => {
   console.log(`Listening at Port ${port}`);
