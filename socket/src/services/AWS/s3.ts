@@ -12,7 +12,7 @@ const s3 = new AWS.S3({
  * @param {string} objectKey - S3 object key.
  */
 
-async function getObjectFromS3(bucketName, objectKey) {
+export async function getObjectFromS3(bucketName, objectKey) {
   const params = {
     Bucket: bucketName,
     Key: objectKey,
@@ -25,8 +25,6 @@ async function getObjectFromS3(bucketName, objectKey) {
     return fileContent;
   } catch (err) {
     console.error("Error fetching file from S3:", err);
-    throw new Error(err)
+    throw new Error(err);
   }
 }
-
-module.exports = { getObjectFromS3 };

@@ -1,33 +1,37 @@
-const {
+import {
   promptBucketName,
-  greetMessageBucketName,
+  // greetMessageBucketName,
   callOutcomeBucketName,
-} = require("./config/Constants");
-const { getSessionData, storeSessionData } = require("./data/CallSessionData");
-const { createInterviewEntry } = require("./services/AWS/DynamoDB");
-const { getObjectFromS3 } = require("./services/AWS/S3");
-const { getPollyStreams } = require("./services/Synthesis/Polly");
-// const { hangupCall } = require("./services/Telephony/Plivo");
-const {
+} from "./config/constants";
+import { getSessionData, storeSessionData } from "./data/callSessionData";
+import { createInterviewEntry } from "./services/AWS/dynamoDB";
+import { getObjectFromS3 } from "./services/AWS/s3";
+import { getPollyStreams } from "./services/Synthesis/polly";
+// const { hangupCall }  from "./services/Telephony/Plivo");
+import {
   deepgramEvents,
   createDeepgramConnection,
-} = require("./services/Transcribe/Deepgram");
-const {
+} from "./services/Transcribe/deepgram";
+import {
   clearWsClient,
   sendMediaEvent,
   processInterviewOutcome,
   sendTextClient,
   processResponse,
-} = require("./utils/Helper");
-const { v4: uuidv4 } = require("uuid");
-const cookie = require("cookie");
-const { verifyCookies } = require("./utils/VerifyCookies");
+} from "./utils/helper";
+import { v4 as uuidv4 } from "uuid";
+import cookie from "cookie";
+import { verifyCookies } from "./utils/verifyCookies";
+import WebSocket, { Server } from "ws";
+import http from "http";
 /**
  * Initializes websocket to specify actions to be performed.
  * @param {Websocket Connection} wss - The websocket which needs to be initialized.
  */
 
-function initializeWebSocket(wss) {
+export function initializeWebSocket(
+  wss: Server<typeof WebSocket, typeof http.IncomingMessage>
+) {
   wss.on("connection", async function connection(ws, req) {
     const interviewSubject = req.url?.split("/")[1];
     console.log("New Connection Initiated");
@@ -107,7 +111,7 @@ function initializeWebSocket(wss) {
 }
 
 // CleanUp Web socket session Data
-function cleanupSocketSession(ws) {
+function cleanupSocketSession(ws: WebSocket) {
   if (ws.sessionData) {
     if (ws.sessionData.deepgramConnection) {
       ws.sessionData.deepgramConnection.finish();
@@ -188,7 +192,7 @@ const makeOutboundCall = async (
  * @param {Websocket Connection} ws - The websocket client for which session data needs to be initialized.
  */
 
-function initializeSessionData(interviewId) {
+function initializeSessionData(interviewId: string) {
   const currentCallSessionData = getSessionData(interviewId);
   const sessionData = {
     interviewId: interviewId,
@@ -214,7 +218,7 @@ function initializeSessionData(interviewId) {
  * @param {String} greetMessage - The greet message that needs to be sent.
  */
 
-function sendGreetMessage(greetMessage, ws) {
+function sendGreetMessage(greetMessage: string, ws: WebSocket) {
   sendTextClient(ws, greetMessage);
   getPollyStreams(greetMessage).then((data) => {
     // clearWsClient(ws);
@@ -222,5 +226,3 @@ function sendGreetMessage(greetMessage, ws) {
     // ws.send(data)
   });
 }
-
-module.exports = { initializeWebSocket };

@@ -12,7 +12,7 @@ const dynamoClient = new AWS.DynamoDB.DocumentClient();
 const Table_Name = interviewDetailsTableName;
 
 // Create A new Interview Entry in then dynamoDB
-const createInterviewEntry = async (interviewDetails) => {
+export const createInterviewEntry = async (interviewDetails) => {
   const params = {
     TableName: Table_Name,
     Item: interviewDetails,
@@ -28,7 +28,7 @@ const createInterviewEntry = async (interviewDetails) => {
 };
 
 // Update Interview details
-const updateInterviewDetails = async (interviewId, updateDetails) => {
+export const updateInterviewDetails = async (interviewId, updateDetails) => {
   const params = {
     TableName: Table_Name,
     Key: {
@@ -99,5 +99,3 @@ const updateInterviewDetails = async (interviewId, updateDetails) => {
     console.log("No update fields provided.");
   }
 };
-
-module.exports = { createInterviewEntry, updateInterviewDetails };

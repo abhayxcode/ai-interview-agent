@@ -7,7 +7,7 @@ require("dotenv").config();
  * @param {string} cookiesHeader - The raw cookie string from the request headers.
  * @returns {object|null} - The decoded JWT payload if valid, or null if invalid.
  */
-function verifyCookies(cookiesHeader) {
+export function verifyCookies(cookiesHeader: any) {
   if (!cookiesHeader) {
     console.error("No cookies found.");
     throw new Error("Cookies not found");
@@ -31,10 +31,8 @@ function verifyCookies(cookiesHeader) {
     // Verify and decode the JWT
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     return decoded;
-  } catch (err) {
-    console.error("JWT verification failed:", err.message);
+  } catch (err: unknown) {
+    console.error("JWT verification failed:", err?.message || "");
     throw new Error("JWT verification failed");
   }
 }
-
-module.exports = { verifyCookies };
